@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Virtual UNSJ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body>
+  <div class="burbujas">
+    <span style="--i:1;"></span>
+    <span style="--i:2;"></span>
+    <span style="--i:3;"></span>
+    <span style="--i:4;"></span>
+    <span style="--i:5;"></span>
+    <span style="--i:6;"></span>
+    <span style="--i:7;"></span>
+    <span style="--i:8;"></span>
+    <span style="--i:9;"></span>
+    <span style="--i:10;"></span>
+    <span style="--i:11;"></span>
+    <span style="--i:12;"></span>
+    <span style="--i:13;"></span>
+    <span style="--i:14;"></span>
+    <span style="--i:15;"></span>
+  </div>
+
+  <header>
+    <h1 class="logo">📚 Biblioteca Virtual UNSJ</h1>
+    <nav>
+      <a href="index.html" class="activo">Inicio</a>
+      <a href="registro.html">Registro</a>
+      <a href="info.html">Información</a>
+      <a href="instrucciones.html">📖 Instrucciones</a>
+      <a href="libro.html">Agregar Libro</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <section class="inicio">
+    <h2 class="titulo-neon">🔥 Bienvenido a la Biblioteca Virtual UNSJ</h2>
+    <p class="descripcion">
+      La <strong>Biblioteca Virtual UNSJ</strong> es un espacio académico y cultural que busca reunir a estudiantes, docentes y lectores en torno al conocimiento.  
+      Aquí podrás descubrir, leer y compartir obras de manera gratuita mediante enlaces de Google Drive, creando una comunidad educativa abierta y colaborativa.
+    </p>
+  </section>
+
+  <section class="catalogo">
+    <h2>📕 Catálogo de Libros</h2>
+    
+    <div id="libros-grid" class="libros-grid">
+      <p style="color: #ffe0b2; text-align: center; grid-column: 1/-1; font-size: 1.2em;">
+        ⏳ Cargando libros desde MySQL...
+      </p>
+    </div>
+  </section>
+
+  <div class="generos">
+    <div class="genero genero-simple" style="--color:#ff6600; --i:1;">⚙️ Tecnología</div>
+    <div class="genero genero-simple" style="--color:#ff8800; --i:2;">📜 Historia</div>
+    <div class="genero genero-simple" style="--color:#ffaa00; --i:3;">🔬 Ciencia</div>
+    <div class="genero genero-simple" style="--color:#ff3366; --i:4;">📖 Literatura</div>
+    <div class="genero genero-simple" style="--color:#ff6600; --i:5;">🎨 Arte</div>
+    <div class="genero genero-simple" style="--color:#ff9955; --i:6;">📘 Educación</div>
+    <div class="genero genero-simple" style="--color:#ffcc33; --i:7;">💭 Filosofía</div>
+    <div class="genero genero-simple" style="--color:#ff44aa; --i:8;">🧙‍♂️ Fantasía</div>
+    <div class="genero genero-simple" style="--color:#ff7744; --i:9;">🚀 Ciencia Ficción</div>
+    <div class="genero genero-simple" style="--color:#ff2255; --i:10;">👻 Terror</div>
+    <div class="genero genero-simple" style="--color:#ff99ff; --i:11;">🕵️‍♂️ Misterio</div>
+    <div class="genero genero-simple" style="--color:#ffaa77; --i:12;">🧠 Psicología</div>
+    <div class="genero genero-simple" style="--color:#ff0000; --i:13;">❤️ Romance</div>
+    <div class="genero genero-simple" style="--color:#949494; --i:14;">Otros</div>
+  </div>
+
+  <a href="https://wa.me/2645645547?text=Hola,%20me%20interesa%20contactarte" 
+     class="whatsapp-contact" target="_blank">
+    <ion-icon name="logo-whatsapp"></ion-icon>
+    <span>Envíame un mensaje</span>
+  </a>
+
+  <footer>
+    <p>© 2025 Biblioteca Virtual UNSJ – Conocimiento para todos</p>
+  </footer>
+<script type="module">
+  import { obtenerLibros } from './api-config.js';
+
+  // Cargar libros al iniciar
+  document.addEventListener('DOMContentLoaded', async function() {
+    console.log('📚 Cargando libros desde MySQL...');
+    await cargarLibrosDesdeMySQL();
+  });
+
+  async function cargarLibrosDesdeMySQL() {
+    const grid = document.getElementById('libros-grid');
+    
+    try {
+      const libros = await obtenerLibros();
+      
+      if (libros.length === 0) {
+        grid.innerHTML = '<p style="color: #ffe0b2; text-align: center; grid-column: 1/-1; font-size: 1.2em;">No hay libros en el catálogo todavía. ¡Sé el primero en agregar uno! 📚</p>';
+        return;
+      }
+
+      grid.innerHTML = libros.map(libro => `
+        <div class="libro-card" onclick="abrirLibro('${libro.enlace}')">
+          <img src="${libro.imagen}" 
+               alt="${libro.titulo}" 
+               class="libro-img" 
+               onerror="this.src='https://via.placeholder.com/200x300/1a1a1a/00fff7?text=${encodeURIComponent(libro.titulo)}'">
+          <div class="libro-info">
+            <h3>${libro.titulo}</h3>
+            <p>✍ ${libro.autor}</p>
+            <p>📚 ${libro.genero}</p>
+          </div>
+        </div>
+      `).join('');
+      
+      console.log(`✅ ${libros.length} libros cargados desde MySQL`);
+    } catch (error) {
+      console.error('❌ Error al cargar libros:', error);
+      grid.innerHTML = '<p style="color: #ff8800; text-align: center; grid-column: 1/-1;">Error al cargar los libros. Por favor, recarga la página.</p>';
+    }
+  }
+
+  // Función para abrir libro
+  window.abrirLibro = function(enlace) {
+    window.open(enlace, '_blank');
+  };
+
+  // Filtrar por género
+  document.querySelectorAll('.genero').forEach(card => {
+    card.addEventListener('click', function() {
+      const generoTexto = this.textContent.trim().split(' ')[1];
+      if (generoTexto) {
+        filtrarPorGenero(generoTexto);
+        document.querySelector('.catalogo').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  function filtrarPorGenero(genero) {
+    const cards = document.querySelectorAll('.libro-card');
+    cards.forEach(card => {
+      const infoText = card.querySelector('.libro-info').textContent;
+      if (genero === 'todos' || genero === 'Otros' || infoText.includes(genero)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>

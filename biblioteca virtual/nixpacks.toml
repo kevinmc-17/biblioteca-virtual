@@ -1,0 +1,14 @@
+# Configuración de Nixpacks para Railway
+# Railway usa Nixpacks para detectar y construir aplicaciones PHP
+
+[phases.setup]
+nixPkgs = ["php82", "php82Packages.composer"]
+
+[phases.install]
+cmds = [
+  "composer install --no-dev --optimize-autoloader || true"
+]
+
+[start]
+cmd = "php -S 0.0.0.0:$PORT -t ."
+

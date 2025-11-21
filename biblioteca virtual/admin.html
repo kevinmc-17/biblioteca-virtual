@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Biblioteca Virtual UNSJ</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  
+  <style>
+    /* Estilos adicionales para el login de admin */
+    .login-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, #190a05 0%, #000 100%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-overlay.hidden {
+      display: none;
+    }
+
+    .login-box {
+      background: rgba(0, 255, 247, 0.05);
+      border: 2px solid #00fff7;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 0 30px rgba(0, 255, 247, 0.5);
+      animation: aparecer 0.5s ease;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .login-icon {
+      font-size: 4rem;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .login-title {
+      color: #00fff7;
+      text-shadow: 0 0 10px #00fff7;
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .login-subtitle {
+      color: #ffe0b2;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+
+    .login-input {
+      width: 100%;
+      background: black;
+      border: 2px solid #00fff7;
+      border-radius: 10px;
+      padding: 15px;
+      color: #00fff7;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+
+    .login-input:focus {
+      outline: none;
+      box-shadow: 0 0 20px rgba(0, 255, 247, 0.5);
+    }
+
+    .login-button {
+      width: 100%;
+      background: linear-gradient(135deg, #00fff7, #00d4c4);
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      color: black;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-shadow: none;
+    }
+
+    .login-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(0, 255, 247, 0.8);
+    }
+
+    .login-error {
+      color: #ff0055;
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+      text-shadow: 0 0 10px #ff0055;
+      display: none;
+    }
+
+    .login-error.show {
+      display: block;
+      animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .admin-content {
+      display: none;
+    }
+
+    .admin-content.visible {
+      display: block;
+    }
+
+    .logout-btn {
+      background: rgba(255, 0, 85, 0.2);
+      border: 1px solid #ff0055;
+      color: #ff0055;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #ff0055;
+      color: white;
+      box-shadow: 0 0 15px #ff0055;
+    }
+  </style>
+</head>
+<body>
+  <!-- Burbujas animadas -->
+  <div class="burbujas">
+    <span style="--i:1;"></span>
+    <span style="--i:2;"></span>
+    <span style="--i:3;"></span>
+    <span style="--i:4;"></span>
+    <span style="--i:5;"></span>
+    <span style="--i:6;"></span>
+    <span style="--i:7;"></span>
+    <span style="--i:8;"></span>
+    <span style="--i:9;"></span>
+    <span style="--i:10;"></span>
+    <span style="--i:11;"></span>
+    <span style="--i:12;"></span>
+    <span style="--i:13;"></span>
+    <span style="--i:14;"></span>
+    <span style="--i:15;"></span>
+  </div>
+
+  <!-- Pantalla de login de admin -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-box">
+      <div class="login-icon">🔒</div>
+      <h2 class="login-title">Acceso Administrador</h2>
+      <p class="login-subtitle">Ingresa la contraseña para acceder al panel</p>
+      
+      <form id="loginForm" onsubmit="verificarPassword(event)">
+        <input 
+          type="password" 
+          id="passwordInput" 
+          class="login-input" 
+          placeholder="Contraseña"
+          autocomplete="off"
+          required
+          autofocus
+        >
+        <button type="submit" class="login-button">
+          🚀 Acceder al Panel
+        </button>
+      </form>
+      
+      <div class="login-error" id="loginError">
+        ❌ Contraseña incorrecta. Intenta nuevamente.
+      </div>
+      
+      <div style="text-align: center; margin-top: 20px;">
+        <a href="index.html" style="color: #ffe0b2; text-decoration: none; font-size: 0.9rem;">
+          ← Volver al inicio
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido del panel de admin -->
+  <div class="admin-content" id="adminContent">
+    <header>
+      <h1 class="logo">📚 Biblioteca Virtual UNSJ - Admin</h1>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="admin.html" class="activo">Panel Admin</a>
+        <a href="instrucciones.html">Instrucciones</a>
+        <button class="logout-btn" onclick="cerrarSesionAdmin()">🚪 Cerrar Sesión</button>
+      </nav>
+    </header>
+
+    <section class="catalogo" style="max-width: 1200px;">
+      <h2 class="titulo-neon">👥 Panel de Administración</h2>
+      <p class="descripcion">Gestión de usuarios y estadísticas de la biblioteca</p>
+
+      <!-- Estadísticas -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 40px 0;">
+        <div class="dato">
+          <h3 id="totalUsuarios">0</h3>
+          <p>Usuarios Registrados</p>
+        </div>
+        <div class="dato">
+          <h3 id="totalLibros">0</h3>
+          <p>Libros en Catálogo</p>
+        </div>
+        <div class="dato">
+          <h3 id="usuarioActivo">-</h3>
+          <p>Sesión Activa</p>
+        </div>
+      </div>
+
+      <!-- Tabla de libros -->
+      <div style="background: rgba(255, 136, 0, 0.05); border: 1px solid #ff8800; border-radius: 15px; padding: 30px; margin: 40px 0;">
+        <h3 style="color: #ff8800; text-shadow: 0 0 10px #ff8800; margin-bottom: 20px;">
+          📚 Gestión de Libros
+        </h3>
+        
+        <div style="overflow-x: auto;">
+          <table id="tablaLibros" style="width: 100%; border-collapse: collapse; color: #ffe0b2;">
+            <thead>
+              <tr style="background: rgba(255, 136, 0, 0.1); border-bottom: 2px solid #ff8800;">
+                <th style="padding: 15px; text-align: left; color: #ff8800;">Portada</th>
+                <th style="padding: 15px; text-align: left; color: #ff8800;">Título</th>
+                <th style="padding: 15px; text-align: left; color: #ff8800;">Autor</th>
+                <th style="padding: 15px; text-align: left; color: #ff8800;">Género</th>
+                <th style="padding: 15px; text-align: left; color: #ff8800;">Fecha</th>
+                <th style="padding: 15px; text-align: center; color: #ff8800;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoTablaLibros">
+              <tr>
+                <td colspan="6" style="padding: 30px; text-align: center; color: #b8faff;">
+                  Cargando libros desde MySQL...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tabla de usuarios -->
+      <div style="background: rgba(0, 255, 247, 0.05); border: 1px solid #00fff7; border-radius: 15px; padding: 30px; margin: 40px 0;">
+        <h3 style="color: #00fff7; text-shadow: 0 0 10px #00fff7; margin-bottom: 20px;">
+          📋 Lista de Usuarios
+        </h3>
+        
+        <div style="overflow-x: auto;">
+          <table id="tablaUsuarios" style="width: 100%; border-collapse: collapse; color: #ffe0b2;">
+            <thead>
+              <tr style="background: rgba(0, 255, 247, 0.1); border-bottom: 2px solid #00fff7;">
+                <th style="padding: 15px; text-align: left; color: #00fff7;">Email</th>
+                <th style="padding: 15px; text-align: left; color: #00fff7;">Teléfono</th>
+                <th style="padding: 15px; text-align: left; color: #00fff7;">Fecha Registro</th>
+                <th style="padding: 15px; text-align: left; color: #00fff7;">Estado</th>
+                <th style="padding: 15px; text-align: center; color: #00fff7;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoTabla">
+              <tr>
+                <td colspan="5" style="padding: 30px; text-align: center; color: #b8faff;">
+                  Cargando usuarios desde MySQL...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Botones de acción -->
+      <div style="text-align: center; margin: 40px 0; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+        <button onclick="cargarTodo()" class="btn-neon">🔄 Actualizar Todo</button>
+        <button onclick="exportarDatos()" class="btn-neon">💾 Exportar Datos</button>
+      </div>
+    </section>
+
+    <!-- Modal para editar libro -->
+    <div id="modalEditarLibro" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 10000; align-items: center; justify-content: center; padding: 20px;">
+      <div style="background: #0a0a0a; border: 2px solid #ff8800; border-radius: 20px; padding: 30px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 0 30px rgba(255, 136, 0, 0.5);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h3 style="color: #ff8800; text-shadow: 0 0 10px #ff8800; font-size: 1.5rem;">✏️ Editar Libro</h3>
+          <button onclick="cerrarModalLibro()" style="background: transparent; border: none; color: #ff8800; font-size: 2rem; cursor: pointer; padding: 0; width: 40px; height: 40px;">×</button>
+        </div>
+        
+        <form id="formEditarLibro" onsubmit="guardarEdicionLibro(event)">
+          <input type="hidden" id="editLibroId">
+          
+          <div style="margin-bottom: 15px;">
+            <label style="display: block; color: #ffe0b2; margin-bottom: 5px; font-weight: bold;">Título *</label>
+            <input type="text" id="editTitulo" required style="width: 100%; background: black; border: 1px solid #ff8800; border-radius: 8px; padding: 10px; color: #ff8800; font-size: 1em;">
+          </div>
+          
+          <div style="margin-bottom: 15px;">
+            <label style="display: block; color: #ffe0b2; margin-bottom: 5px; font-weight: bold;">Autor *</label>
+            <input type="text" id="editAutor" required style="width: 100%; background: black; border: 1px solid #ff8800; border-radius: 8px; padding: 10px; color: #ff8800; font-size: 1em;">
+          </div>
+          
+          <div style="margin-bottom: 15px;">
+            <label style="display: block; color: #ffe0b2; margin-bottom: 5px; font-weight: bold;">Género</label>
+            <input type="text" id="editGenero" style="width: 100%; background: black; border: 1px solid #ff8800; border-radius: 8px; padding: 10px; color: #ff8800; font-size: 1em;">
+          </div>
+          
+          <div style="margin-bottom: 15px;">
+            <label style="display: block; color: #ffe0b2; margin-bottom: 5px; font-weight: bold;">URL de Imagen</label>
+            <input type="url" id="editImagen" style="width: 100%; background: black; border: 1px solid #ff8800; border-radius: 8px; padding: 10px; color: #ff8800; font-size: 1em;">
+            <small style="color: #b8faff; font-size: 0.85em; display: block; margin-top: 5px;">Deja vacío para mantener la imagen actual</small>
+          </div>
+          
+          <div style="margin-bottom: 15px;">
+            <label style="display: block; color: #ffe0b2; margin-bottom: 5px; font-weight: bold;">Enlace de Google Drive *</label>
+            <input type="url" id="editEnlace" required style="width: 100%; background: black; border: 1px solid #ff8800; border-radius: 8px; padding: 10px; color: #ff8800; font-size: 1em;">
+          </div>
+          
+          <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button type="submit" style="flex: 1; background: linear-gradient(135deg, #ff8800, #ff6600); color: black; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 1.1em;">
+              💾 Guardar Cambios
+            </button>
+            <button type="button" onclick="cerrarModalLibro()" style="flex: 1; background: transparent; border: 2px solid #ff8800; color: #ff8800; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 1.1em;">
+              ❌ Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 Biblioteca Virtual UNSJ – Panel de Administración</p>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { obtenerLibros, obtenerUsuarios, eliminarLibro, eliminarUsuario, actualizarLibro } from './api-config.js';
+
+    // Constante con la contraseña correcta
+    const PASSWORD_ADMIN = 'cte12345';
+    const SESSION_TIMEOUT = 30 * 60 * 1000; // 30 minutos
+
+    // Verificar password
+    window.verificarPassword = function(event) {
+      event.preventDefault();
+      
+      const password = document.getElementById('passwordInput').value;
+      const loginError = document.getElementById('loginError');
+      
+      if (password === PASSWORD_ADMIN) {
+        const sesionAdmin = {
+          loggedIn: true,
+          timestamp: Date.now()
+        };
+        
+        sessionStorage.setItem('admin-session', JSON.stringify(sesionAdmin));
+        
+        document.getElementById('loginOverlay').classList.add('hidden');
+        document.getElementById('adminContent').classList.add('visible');
+        
+        cargarDatos();
+      } else {
+        loginError.classList.add('show');
+        document.getElementById('passwordInput').value = '';
+        document.getElementById('passwordInput').focus();
+        
+        setTimeout(() => {
+          loginError.classList.remove('show');
+        }, 3000);
+      }
+    };
+
+    // Verificar sesión al cargar
+    function verificarSesion() {
+      const sesion = sessionStorage.getItem('admin-session');
+      
+      if (sesion) {
+        const sesionData = JSON.parse(sesion);
+        const tiempoTranscurrido = Date.now() - sesionData.timestamp;
+        
+        if (tiempoTranscurrido < SESSION_TIMEOUT) {
+          document.getElementById('loginOverlay').classList.add('hidden');
+          document.getElementById('adminContent').classList.add('visible');
+          cargarDatos();
+          return true;
+        } else {
+          sessionStorage.removeItem('admin-session');
+        }
+      }
+      
+      return false;
+    }
+
+    // Cerrar sesión de admin
+    window.cerrarSesionAdmin = function() {
+      if (confirm('¿Estás seguro de cerrar sesión?')) {
+        sessionStorage.removeItem('admin-session');
+        window.location.reload();
+      }
+    };
+
+    // Cargar todos los datos
+    async function cargarDatos() {
+      await cargarEstadisticas();
+      await cargarLibros();
+      await cargarUsuarios();
+    }
+
+    window.cargarTodo = async function() {
+      await cargarDatos();
+      alert('✅ Datos actualizados correctamente');
+    };
+
+    // Cargar estadísticas
+    async function cargarEstadisticas() {
+      try {
+        const usuarios = await obtenerUsuarios();
+        document.getElementById('totalUsuarios').textContent = usuarios.length;
+
+        const libros = await obtenerLibros();
+        document.getElementById('totalLibros').textContent = libros.length;
+
+        const sesion = JSON.parse(localStorage.getItem('biblioteca-sesion-actual') || 'null');
+        document.getElementById('usuarioActivo').textContent = sesion ? sesion.email : 'Ninguno';
+      } catch (error) {
+        console.error('Error al cargar estadísticas:', error);
+      }
+    }
+
+    // Cargar libros
+    async function cargarLibros() {
+      const cuerpoTabla = document.getElementById('cuerpoTablaLibros');
+      
+      try {
+        const libros = await obtenerLibros();
+        
+        if (libros.length === 0) {
+          cuerpoTabla.innerHTML = `
+            <tr>
+              <td colspan="6" style="padding: 30px; text-align: center; color: #b8faff;">
+                No hay libros registrados
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        cuerpoTabla.innerHTML = libros.map((libro) => {
+          const fecha = libro.fecha ? new Date(libro.fecha).toLocaleDateString('es-AR') : 'N/A';
+          
+          return `
+            <tr style="border-bottom: 1px solid rgba(255, 136, 0, 0.2);">
+              <td style="padding: 15px;">
+                <img src="${libro.imagen}" alt="${libro.titulo}" 
+                     style="width: 50px; height: 70px; object-fit: cover; border-radius: 5px; border: 1px solid #ff8800;"
+                     onerror="this.src='https://via.placeholder.com/50x70/1a1a1a/ff8800?text=?'">
+              </td>
+              <td style="padding: 15px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${libro.titulo}</td>
+              <td style="padding: 15px;">${libro.autor}</td>
+              <td style="padding: 15px;">${libro.genero || 'Sin género'}</td>
+              <td style="padding: 15px;">${fecha}</td>
+              <td style="padding: 15px; text-align: center;">
+                <button onclick="editarLibro('${libro.id}')" 
+                        style="background: transparent; border: 1px solid #00fff7; color: #00fff7; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin: 0 5px;">
+                  ✏️ Editar
+                </button>
+                <button onclick="eliminarLibroConfirm('${libro.id}', '${libro.titulo}')" 
+                        style="background: transparent; border: 1px solid #ff0055; color: #ff0055; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin: 0 5px;">
+                  🗑️ Eliminar
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (error) {
+        console.error('Error al cargar libros:', error);
+        cuerpoTabla.innerHTML = `
+          <tr>
+            <td colspan="6" style="padding: 30px; text-align: center; color: #ff0055;">
+              Error al cargar libros
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    // Editar libro
+    let librosCache = [];
+    window.editarLibro = async function(id) {
+      try {
+        if (librosCache.length === 0) {
+          librosCache = await obtenerLibros();
+        }
+        
+        const libro = librosCache.find(l => l.id === id);
+        if (!libro) {
+          alert('❌ Libro no encontrado');
+          return;
+        }
+        
+        document.getElementById('editLibroId').value = id;
+        document.getElementById('editTitulo').value = libro.titulo;
+        document.getElementById('editAutor').value = libro.autor;
+        document.getElementById('editGenero').value = libro.genero || '';
+        document.getElementById('editImagen').value = libro.imagen && !libro.imagen.startsWith('data:') ? libro.imagen : '';
+        document.getElementById('editEnlace').value = libro.enlace;
+        
+        document.getElementById('modalEditarLibro').style.display = 'flex';
+      } catch (error) {
+        alert('❌ Error al cargar datos del libro');
+      }
+    };
+
+    window.cerrarModalLibro = function() {
+      document.getElementById('modalEditarLibro').style.display = 'none';
+      document.getElementById('formEditarLibro').reset();
+    };
+
+    window.guardarEdicionLibro = async function(event) {
+      event.preventDefault();
+      
+      try {
+        const id = document.getElementById('editLibroId').value;
+        const imagenNueva = document.getElementById('editImagen').value.trim();
+        
+        const libro = librosCache.find(l => l.id === id);
+        
+        const datos = {
+          titulo: document.getElementById('editTitulo').value.trim(),
+          autor: document.getElementById('editAutor').value.trim(),
+          genero: document.getElementById('editGenero').value.trim() || 'Sin categoría',
+          imagen: imagenNueva || libro.imagen,
+          enlace: document.getElementById('editEnlace').value.trim()
+        };
+        
+        const resultado = await actualizarLibro(id, datos);
+        
+        if (resultado.success) {
+          alert('✅ Libro actualizado correctamente');
+          cerrarModalLibro();
+          librosCache = [];
+          await cargarLibros();
+          await cargarEstadisticas();
+        } else {
+          alert('❌ Error al actualizar libro');
+        }
+      } catch (error) {
+        alert('❌ Error: ' + error.message);
+      }
+    };
+
+    window.eliminarLibroConfirm = async function(id, titulo) {
+      if (confirm(`¿Estás seguro de eliminar el libro "${titulo}"?\n\nEsta acción no se puede deshacer.`)) {
+        const resultado = await eliminarLibro(id);
+        
+        if (resultado.success) {
+          alert('✅ Libro eliminado correctamente');
+          librosCache = [];
+          await cargarLibros();
+          await cargarEstadisticas();
+        } else {
+          alert('❌ Error al eliminar libro');
+        }
+      }
+    };
+
+    // Cargar usuarios
+    async function cargarUsuarios() {
+      const cuerpoTabla = document.getElementById('cuerpoTabla');
+      
+      try {
+        const usuarios = await obtenerUsuarios();
+        
+        if (usuarios.length === 0) {
+          cuerpoTabla.innerHTML = `
+            <tr>
+              <td colspan="5" style="padding: 30px; text-align: center; color: #b8faff;">
+                No hay usuarios registrados
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        cuerpoTabla.innerHTML = usuarios.map((usuario) => {
+          const fecha = usuario.fecha_registro ? new Date(usuario.fecha_registro).toLocaleDateString('es-AR') : 'N/A';
+          const estado = usuario.activo ? 
+            '<span style="color: #00fff7;">✅ Activo</span>' : 
+            '<span style="color: #ff0055;">❌ Inactivo</span>';
+          
+          return `
+            <tr style="border-bottom: 1px solid rgba(0, 255, 247, 0.2);">
+              <td style="padding: 15px;">${usuario.email}</td>
+              <td style="padding: 15px;">${usuario.telefono}</td>
+              <td style="padding: 15px;">${fecha}</td>
+              <td style="padding: 15px;">${estado}</td>
+              <td style="padding: 15px; text-align: center;">
+                <button onclick="eliminarUsuarioConfirm('${usuario.id}', '${usuario.email}')" 
+                        style="background: transparent; border: 1px solid #ff0055; color: #ff0055; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin: 0 5px;">
+                  🗑️ Eliminar
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (error) {
+        console.error('Error al cargar usuarios:', error);
+        cuerpoTabla.innerHTML = `
+          <tr>
+            <td colspan="5" style="padding: 30px; text-align: center; color: #ff0055;">
+              Error al cargar usuarios
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    window.eliminarUsuarioConfirm = async function(id, email) {
+      if (confirm(`¿Estás seguro de eliminar al usuario ${email}?\n\nEsta acción no se puede deshacer.`)) {
+        const resultado = await eliminarUsuario(id);
+        
+        if (resultado.success) {
+          alert('✅ Usuario eliminado correctamente');
+          await cargarUsuarios();
+          await cargarEstadisticas();
+        } else {
+          alert('❌ Error al eliminar usuario');
+        }
+      }
+    };
+
+    window.exportarDatos = async function() {
+      try {
+        const usuarios = await obtenerUsuarios();
+        const libros = await obtenerLibros();
+        
+        const datos = {
+          exportDate: new Date().toISOString(),
+          totalUsuarios: usuarios.length,
+          totalLibros: libros.length,
+          usuarios: usuarios,
+          libros: libros
+        };
+        
+        const dataStr = JSON.stringify(datos, null, 2);
+        const dataBlob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(dataBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `biblioteca-backup-${Date.now()}.json`;
+        link.click();
+        
+        alert('✅ Datos exportados correctamente');
+      } catch (error) {
+        alert('❌ Error al exportar datos: ' + error.message);
+      }
+    };
+
+    // Verificar sesión al cargar la página
+    window.addEventListener('DOMContentLoaded', function() {
+      verificarSesion();
+    });
+  </script>
+</body>
+</html>

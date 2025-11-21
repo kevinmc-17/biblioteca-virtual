@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - Biblioteca Virtual UNSJ</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body>
+  <!-- Burbujas animadas -->
+  <div class="burbujas">
+    <span style="--i:1;"></span>
+    <span style="--i:2;"></span>
+    <span style="--i:3;"></span>
+    <span style="--i:4;"></span>
+    <span style="--i:5;"></span>
+    <span style="--i:6;"></span>
+    <span style="--i:7;"></span>
+    <span style="--i:8;"></span>
+    <span style="--i:9;"></span>
+    <span style="--i:10;"></span>
+    <span style="--i:11;"></span>
+    <span style="--i:12;"></span>
+    <span style="--i:13;"></span>
+    <span style="--i:14;"></span>
+    <span style="--i:15;"></span>
+  </div>
+
+  <header>
+    <h1 class="logo">📚 Biblioteca Virtual UNSJ</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="registro.html" class="activo">Registro</a>
+      <a href="info.html">Información</a>
+      <a href="libro.html">Agregar Libro</a>
+      <a href="instrucciones.html">Instrucciones</a>
+    </nav>
+  </header>
+
+  <section class="formulario">
+    <h2 class="titulo-neon">🪄 Registro de Usuario</h2>
+    <p class="descripcion">Crea tu cuenta para acceder y publicar libros en la Biblioteca Virtual UNSJ.</p>
+
+    <form id="registroForm" class="form-neon">
+      <label>📧 Correo Gmail:</label>
+      <input type="email" id="email" placeholder="tu@gmail.com" required>
+      <small style="color: #b8faff; font-size: 0.85em;">Solo se aceptan cuentas de Gmail</small>
+
+      <label>📅 Fecha de nacimiento:</label>
+      <input type="date" id="fecha" required>
+      <small style="color: #b8faff; font-size: 0.85em;">Debes ser mayor de 13 años</small>
+
+      <label>📞 Número de teléfono:</label>
+      <input type="tel" id="telefono" placeholder="+54 9 264 123 4567" pattern="[0-9+ ]{8,15}" required>
+
+      <label>🔑 Contraseña:</label>
+      <input type="password" id="password" placeholder="Mínimo 6 caracteres" required>
+
+      <label>✅ Confirmar contraseña:</label>
+      <input type="password" id="confirmar" placeholder="Repite tu contraseña" required>
+
+      <button type="submit">✨ Registrarse</button>
+      
+      <p style="text-align: center; margin-top: 20px; color: #ffe0b2;">
+        ¿Ya tienes cuenta? <a href="login.html" style="color: #ff8800; text-decoration: underline;">Inicia sesión aquí</a>
+      </p>
+      
+      <p id="mensaje"></p>
+    </form>
+
+    <!-- Mostrar estadísticas -->
+    <div style="text-align: center; margin-top: 40px; color: #00fff7;">
+      <p id="estadisticas"></p>
+    </div>
+  </section>
+
+  <!-- Botón de WhatsApp -->
+  <a href="https://wa.me/2645645547?text=Hola,%20me%20interesa%20contactarte" 
+     class="whatsapp-contact" target="_blank">
+    <ion-icon name="logo-whatsapp"></ion-icon>
+    <span>Envíame un mensaje</span>
+  </a>
+
+  <footer>
+    <p>© 2025 Biblioteca Virtual UNSJ – Todos los derechos reservados</p>
+  </footer>
+
+  <!-- Cargar el script de registro -->
+  <script src="registro.js"></script>
+  
+  <!-- Script para mostrar estadísticas -->
+  <script>
+    // Mostrar cantidad de usuarios registrados
+    async function mostrarEstadisticas() {
+      if (window.BibliotecaDB) {
+        const total = await window.BibliotecaDB.contarUsuarios();
+        document.getElementById('estadisticas').textContent = 
+          `👥 ${total} usuario${total !== 1 ? 's' : ''} registrado${total !== 1 ? 's' : ''} en la biblioteca`;
+      }
+    }
+    
+    // Actualizar estadísticas cada 5 segundos
+    setInterval(mostrarEstadisticas, 5000);
+    setTimeout(mostrarEstadisticas, 1000);
+  </script>
+
+  <style>
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    small {
+      display: block;
+      margin-top: 5px;
+      margin-bottom: 10px;
+    }
+  </style>
+</body>
+</html>

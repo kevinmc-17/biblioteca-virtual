@@ -1,0 +1,62 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ==================================================
+    // REGLAS PARA LA COLECCIÓN DE LIBROS
+    // ==================================================
+    match /libros/{libroId} {
+      // Permitir a TODOS leer los libros (catálogo público)
+      allow read: if true;
+      
+      // Permitir a TODOS crear libros (agregar al catálogo)
+      allow create: if true;
+      
+      // Solo el admin puede actualizar o eliminar
+      // (Puedes cambiar esto más adelante con autenticación)
+      allow update, delete: if true; // Cambiar a false en producción
+    }
+    
+    // ==================================================
+    // REGLAS PARA LA COLECCIÓN DE USUARIOS
+    // ==================================================
+    match /usuarios/{userId} {
+      // Permitir a TODOS crear cuenta (registro)
+      allow create: if true;
+      
+      // Permitir a TODOS leer usuarios (para login y panel admin)
+      allow read: if true;
+      
+      // Solo admin puede actualizar o eliminar usuarios
+      allow update, delete: if true; // Cambiar según necesidad
+    }
+  }
+}
+
+// ==================================================
+// NOTAS IMPORTANTES:
+// ==================================================
+// 
+// 1. Estas reglas son PERMISIVAS para facilitar el desarrollo
+// 2. Para PRODUCCIÓN, debes implementar autenticación
+// 3. Considera usar Firebase Authentication para mayor seguridad
+// 
+// ==================================================
+// REGLAS PARA PRODUCCIÓN (Más seguras):
+// ==================================================
+// 
+// match /libros/{libroId} {
+//   allow read: if true;
+//   allow create: if request.auth != null; // Solo usuarios autenticados
+//   allow update, delete: if request.auth.token.admin == true; // Solo admins
+// }
+// 
+// match /usuarios/{userId} {
+//   allow create: if true;
+//   allow read: if request.auth != null; // Solo autenticados
+//   allow update: if request.auth.uid == userId; // Solo el mismo usuario
+//   allow delete: if request.auth.token.admin == true; // Solo admin
+// }
+//
+// ==================================================

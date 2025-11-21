@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - Biblioteca Virtual UNSJ</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body>
+  <!-- Burbujas animadas -->
+  <div class="burbujas">
+    <span style="--i:1;"></span>
+    <span style="--i:2;"></span>
+    <span style="--i:3;"></span>
+    <span style="--i:4;"></span>
+    <span style="--i:5;"></span>
+    <span style="--i:6;"></span>
+    <span style="--i:7;"></span>
+    <span style="--i:8;"></span>
+    <span style="--i:9;"></span>
+    <span style="--i:10;"></span>
+    <span style="--i:11;"></span>
+    <span style="--i:12;"></span>
+    <span style="--i:13;"></span>
+    <span style="--i:14;"></span>
+    <span style="--i:15;"></span>
+  </div>
+
+  <header>
+    <h1 class="logo">📚 Biblioteca Virtual UNSJ</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="registro.html">Registro</a>
+      <a href="info.html">Información</a>
+      <a href="libro.html">Agregar Libro</a>
+      <a href="instrucciones.html">Instrucciones</a>
+    </nav>
+  </header>
+
+  <section class="formulario">
+    <h2 class="titulo-neon">🔓 Iniciar Sesión</h2>
+    <p class="descripcion">Accede a tu cuenta de la Biblioteca Virtual UNSJ</p>
+
+    <form id="loginForm" class="form-neon">
+      <label>📧 Correo Gmail:</label>
+      <input type="email" id="email" placeholder="tu@gmail.com" required>
+
+      <label>🔒 Contraseña:</label>
+      <input type="password" id="password" placeholder="Tu contraseña" required>
+
+      <button type="submit">🚀 Iniciar Sesión</button>
+      
+      <p style="text-align: center; margin-top: 20px; color: #ffe0b2;">
+        ¿No tienes cuenta? <a href="registro.html" style="color: #ff8800; text-decoration: underline;">Regístrate aquí</a>
+      </p>
+      
+      <p id="mensaje"></p>
+    </form>
+
+    <!-- Panel de usuario si ya está logueado -->
+    <div id="panelUsuario" style="display: none; margin-top: 40px;">
+      <div style="
+        background: rgba(0, 255, 247, 0.1);
+        border: 2px solid #00fff7;
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+      ">
+        <h3 style="color: #00fff7; text-shadow: 0 0 10px #00fff7;">
+          👤 Ya tienes una sesión activa
+        </h3>
+        <p id="emailActual" style="color: #ffe0b2; margin: 15px 0;"></p>
+        <button onclick="cerrarSesionActual()" class="btn-neon" style="margin: 10px;">
+          🚪 Cerrar Sesión
+        </button>
+        <a href="index.html" class="btn-neon" style="margin: 10px;">
+          🏠 Ir al Inicio
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Botón de WhatsApp -->
+  <a href="https://wa.me/2645645547?text=Hola,%20me%20interesa%20contactarte" 
+     class="whatsapp-contact" target="_blank">
+    <ion-icon name="logo-whatsapp"></ion-icon>
+    <span>Envíame un mensaje</span>
+  </a>
+
+  <footer>
+    <p>© 2025 Biblioteca Virtual UNSJ – Todos los derechos reservados</p>
+  </footer>
+
+  <script type="module">
+    import { verificarLogin, guardarSesion, obtenerSesionActual, cerrarSesion } from './api-config.js';
+
+    // Función simple de hash para la contraseña
+    function hashPassword(password) {
+      let hash = 0;
+      for (let i = 0; i < password.length; i++) {
+        const char = password.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+      }
+      return hash.toString(36);
+    }
+
+    // Función para mostrar mensajes
+    function mostrarMensaje(texto, tipo) {
+      const mensajeDiv = document.getElementById('mensaje');
+      const color = tipo === 'success' ? '#00fff7' : '#ff0055';
+      
+      mensajeDiv.style.color = color;
+      mensajeDiv.style.textShadow = `0 0 10px ${color}`;
+      mensajeDiv.style.padding = '15px';
+      mensajeDiv.style.marginTop = '15px';
+      mensajeDiv.style.border = `2px solid ${color}`;
+      mensajeDiv.style.borderRadius = '10px';
+      mensajeDiv.style.background = 'rgba(0, 0, 0, 0.8)';
+      mensajeDiv.textContent = texto;
+    }
+
+    // Verificar si ya hay una sesión activa
+    window.addEventListener('DOMContentLoaded', function() {
+      const sesion = obtenerSesionActual();
+      
+      if (sesion) {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('panelUsuario').style.display = 'block';
+        document.getElementById('emailActual').textContent = `Sesión activa como: ${sesion.email}`;
+      }
+    });
+
+    // Manejar el login
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      // Validar email de Gmail
+      if (!email.includes('@gmail.com')) {
+        mostrarMensaje('❌ Por favor, ingresa un correo Gmail válido.', 'error');
+        return;
+      }
+
+      mostrarMensaje('⏳ Verificando credenciales...', 'success');
+
+      // Verificar credenciales en MySQL
+      const resultado = await verificarLogin(email, password);
+      
+      if (resultado.success) {
+        // Guardar sesión
+        guardarSesion(resultado.usuario);
+        
+        mostrarMensaje('✅ ¡Bienvenido! Redirigiendo...', 'success');
+        
+        // Redirigir después de 1.5 segundos
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1500);
+      } else {
+        mostrarMensaje('❌ Correo o contraseña incorrectos.', 'error');
+      }
+    });
+
+    // Función para cerrar sesión
+    window.cerrarSesionActual = function() {
+      const confirmacion = confirm('¿Estás seguro que deseas cerrar sesión?');
+      
+      if (confirmacion) {
+        cerrarSesion();
+        mostrarMensaje('👋 Sesión cerrada. Redirigiendo...', 'success');
+        
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
+      }
+    };
+  </script>
+
+  <style>
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</body>
+</html>

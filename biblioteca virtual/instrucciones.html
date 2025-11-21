@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrucciones - Biblioteca Virtual UNSJ</title>
+    <link rel="icon" href="logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Burbujas animadas -->
+    <div class="burbujas">
+        <span style="--i:1;"></span>
+        <span style="--i:2;"></span>
+        <span style="--i:3;"></span>
+        <span style="--i:4;"></span>
+        <span style="--i:5;"></span>
+        <span style="--i:6;"></span>
+        <span style="--i:7;"></span>
+        <span style="--i:8;"></span>
+        <span style="--i:9;"></span>
+        <span style="--i:10;"></span>
+        <span style="--i:11;"></span>
+        <span style="--i:12;"></span>
+        <span style="--i:13;"></span>
+        <span style="--i:14;"></span>
+        <span style="--i:15;"></span>
+    </div>
+
+    <header>
+        <h1 class="logo">📚 Biblioteca Virtual UNSJ</h1>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="registro.html">Registro</a>
+            <a href="info.html">Información</a>
+            <a href="libro.html">Agregar Libro</a>
+            <a href="instrucciones.html" class="activo">Instrucciones</a>
+        </nav>
+    </header>
+
+    <section class="info">
+        <h2 class="titulo-neon">📖 Cómo Compartir un Libro</h2>
+        <p class="descripcion">Sigue estos pasos para publicar un libro en la biblioteca</p>
+
+        <div class="cards">
+            <div class="card">
+                <h3>📤 Paso 1: Subir a Google Drive</h3>
+                <ol style="text-align: left; margin-top: 15px; line-height: 1.8;">
+                    <li>Ve a <a href="https://drive.google.com" target="_blank" style="color: #ff8800; text-decoration: underline;">Google Drive</a></li>
+                    <li>Haz clic en <strong>"Nuevo"</strong> → <strong>"Subir archivo"</strong></li>
+                    <li>Selecciona tu libro (PDF, EPUB, etc.)</li>
+                    <li>Espera a que termine de subir</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>🔓 Paso 2: Hacer Público el Archivo</h3>
+                <ol style="text-align: left; margin-top: 15px; line-height: 1.8;">
+                    <li>Haz clic derecho sobre el archivo</li>
+                    <li>Selecciona <strong>"Compartir"</strong></li>
+                    <li>Haz clic en <strong>"Cambiar"</strong> junto a "Acceso restringido"</li>
+                    <li>Selecciona <strong>"Cualquier persona con el enlace"</strong></li>
+                    <li>Asegúrate que diga <strong>"Lector"</strong> (no editor)</li>
+                    <li>Haz clic en <strong>"Listo"</strong></li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>🔗 Paso 3: Copiar el Enlace</h3>
+                <ol style="text-align: left; margin-top: 15px; line-height: 1.8;">
+                    <li>Haz clic derecho sobre el archivo</li>
+                    <li>Selecciona <strong>"Obtener enlace"</strong></li>
+                    <li>Haz clic en <strong>"Copiar enlace"</strong></li>
+                    <li>El enlace quedará copiado en tu portapapeles</li>
+                </ol>
+                <p style="margin-top: 10px; color: #b8faff;">El enlace debe verse así:</p>
+                <code style="background: rgba(0,0,0,0.5); padding: 5px; border-radius: 5px; display: block; margin-top: 5px; font-size: 0.85em; word-break: break-all;">
+                    https://drive.google.com/file/d/1ABC123xyz/view
+                </code>
+            </div>
+
+            <div class="card">
+                <h3>✍️ Paso 4: Publicar en la Biblioteca</h3>
+                <ol style="text-align: left; margin-top: 15px; line-height: 1.8;">
+                    <li>Ve a <a href="libro.html" style="color: #ff8800; text-decoration: underline;">Agregar Libro</a></li>
+                    <li>Completa los datos del libro (título, autor, género)</li>
+                    <li>Pega el enlace de Google Drive</li>
+                    <li>¡La portada se generará automáticamente! 📸</li>
+                    <li>Haz clic en <strong>"Guardar Libro"</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="highlight">
+            <h3>✨ Ventajas de este Sistema</h3>
+            <ul style="text-align: left; margin: 15px auto; max-width: 600px; line-height: 1.8;">
+                <li>📸 <strong>Portada automática:</strong> Se genera desde el PDF sin necesidad de subir imagen</li>
+                <li>💾 <strong>Sin límites de tamaño:</strong> El archivo queda en tu Drive, no ocupa espacio en la biblioteca</li>
+                <li>🔒 <strong>Control total:</strong> Tú decides cuándo eliminar o actualizar el archivo</li>
+                <li>⚡ <strong>Carga rápida:</strong> Solo guardamos el enlace, no el archivo completo</li>
+                <li>🌐 <strong>Acceso universal:</strong> Cualquier persona con el enlace puede leer el libro</li>
+            </ul>
+        </div>
+
+        <div style="background: rgba(255, 152, 0, 0.1); border-left: 4px solid #ff9800; padding: 20px; border-radius: 10px; margin: 30px 0;">
+            <h3 style="color: #ff9800; text-shadow: 0 0 10px #ff9800; margin-bottom: 15px;">⚠️ Importante</h3>
+            <ul style="text-align: left; line-height: 1.8;">
+                <li>El archivo <strong>DEBE ser público</strong> para que otros puedan verlo</li>
+                <li>No elimines el archivo de tu Drive o el enlace dejará de funcionar</li>
+                <li>Asegúrate de tener permiso para compartir el libro (derechos de autor)</li>
+                <li>La portada puede tardar unos segundos en cargar</li>
+            </ul>
+        </div>
+
+        <div style="background: rgba(76, 175, 80, 0.1); border-left: 4px solid #4caf50; padding: 20px; border-radius: 10px; margin: 30px 0;">
+            <h3 style="color: #4caf50; text-shadow: 0 0 10px #4caf50; margin-bottom: 15px;">💡 Consejos Profesionales</h3>
+            <ul style="text-align: left; line-height: 1.8;">
+                <li><strong>Organiza tu Drive:</strong> Crea una carpeta "Biblioteca UNSJ" para tener todo ordenado</li>
+                <li><strong>Nombra bien los archivos:</strong> Usa formato "Título - Autor.pdf" para fácil identificación</li>
+                <li><strong>Verifica antes de publicar:</strong> Abre el enlace en modo incógnito para confirmar que es público</li>
+                <li><strong>Usa PDFs de calidad:</strong> Los archivos escaneados con buena resolución generan mejores portadas</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <h3 style="color: #00fff7; text-shadow: 0 0 10px #00fff7; margin-bottom: 20px;">🎬 Video Tutorial</h3>
+            <p style="color: #ffe0b2; margin-bottom: 20px;">¿Prefieres ver un video? Te mostramos el proceso completo:</p>
+            <div style="background: rgba(0,0,0,0.5); padding: 40px; border-radius: 15px; border: 2px solid #00fff7;">
+                <p style="font-size: 3em; margin-bottom: 15px;">📹</p>
+                <p style="color: #b8faff;">Video próximamente disponible</p>
+                <p style="color: #888; font-size: 0.9em; margin-top: 10px;">Estamos preparando un tutorial en video para facilitar el proceso</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="libro.html" class="boton-neon" style="font-size: 1.2em; padding: 15px 40px;">
+                ➕ Publicar Mi Primer Libro
+            </a>
+        </div>
+
+        <div style="background: rgba(33, 150, 243, 0.1); border-left: 4px solid #2196f3; padding: 20px; border-radius: 10px; margin: 30px 0;">
+            <h3 style="color: #64b5f6; text-shadow: 0 0 10px #64b5f6; margin-bottom: 15px;">❓ Preguntas Frecuentes</h3>
+            
+            <details style="margin: 15px 0; cursor: pointer;">
+                <summary style="font-weight: bold; color: #00fff7; padding: 10px; background: rgba(0,255,247,0.1); border-radius: 5px;">
+                    ¿Puedo subir cualquier tipo de archivo?
+                </summary>
+                <p style="padding: 15px; color: #ffe0b2; line-height: 1.6;">
+                    Principalmente aceptamos PDFs, pero también puedes compartir EPUB, DOCX y otros formatos de documentos. 
+                    Google Drive generará una vista previa automáticamente para la mayoría de formatos.
+                </p>
+            </details>
+
+            <details style="margin: 15px 0; cursor: pointer;">
+                <summary style="font-weight: bold; color: #00fff7; padding: 10px; background: rgba(0,255,247,0.1); border-radius: 5px;">
+                    ¿Hay límite de tamaño para los archivos?
+                </summary>
+                <p style="padding: 15px; color: #ffe0b2; line-height: 1.6;">
+                    No hay límite en nuestra plataforma, pero Google Drive limita el tamaño según tu plan. 
+                    Con cuenta gratuita tienes 15GB de espacio total.
+                </p>
+            </details>
+
+            <details style="margin: 15px 0; cursor: pointer;">
+                <summary style="font-weight: bold; color: #00fff7; padding: 10px; background: rgba(0,255,247,0.1); border-radius: 5px;">
+                    ¿Qué pasa si elimino el archivo de mi Drive?
+                </summary>
+                <p style="padding: 15px; color: #ffe0b2; line-height: 1.6;">
+                    El enlace dejará de funcionar inmediatamente. Los usuarios verán un error al intentar abrir el libro. 
+                    Por eso es importante no eliminar archivos que ya compartiste en la biblioteca.
+                </p>
+            </details>
+
+            <details style="margin: 15px 0; cursor: pointer;">
+                <summary style="font-weight: bold; color: #00fff7; padding: 10px; background: rgba(0,255,247,0.1); border-radius: 5px;">
+                    ¿Puedo actualizar el libro después de publicarlo?
+                </summary>
+                <p style="padding: 15px; color: #ffe0b2; line-height: 1.6;">
+                    Sí, puedes reemplazar el archivo en tu Drive manteniendo el mismo enlace, o contactar al administrador 
+                    para actualizar la información del libro en la biblioteca.
+                </p>
+            </details>
+
+            <details style="margin: 15px 0; cursor: pointer;">
+                <summary style="font-weight: bold; color: #00fff7; padding: 10px; background: rgba(0,255,247,0.1); border-radius: 5px;">
+                    ¿Es legal compartir libros protegidos por derechos de autor?
+                </summary>
+                <p style="padding: 15px; color: #ffe0b2; line-height: 1.6;">
+                    Solo debes compartir libros de dominio público, con licencias Creative Commons, o de los que tengas 
+                    permiso expreso del autor. Respeta siempre los derechos de autor.
+                </p>
+            </details>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Biblioteca Virtual UNSJ – Conocimiento para todos</p>
+    </footer>
+
+    <style>
+        details summary {
+            transition: all 0.3s;
+        }
+        
+        details summary:hover {
+            background: rgba(0,255,247,0.2) !important;
+            transform: translateX(5px);
+        }
+        
+        details[open] summary {
+            margin-bottom: 10px;
+            border-bottom: 2px solid #00fff7;
+        }
+        
+        code {
+            color: #ff8800;
+        }
+        
+        ol {
+            padding-left: 20px;
+        }
+        
+        ol li {
+            margin: 8px 0;
+        }
+    </style>
+</body>
+</html>
